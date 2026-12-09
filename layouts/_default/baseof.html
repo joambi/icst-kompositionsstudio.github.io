@@ -12,8 +12,20 @@
   <header class="top shell">
     <a class="brand" href="{{ .Site.Home.RelPermalink }}">ICST<span> / </span>ZHdK</a>
     <nav aria-label="Hauptnavigation">
-      {{ range sort .Site.RegularPages "Weight" }}
-      <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      {{ $page := . }}
+      {{ range .Site.Menus.main }}
+      {{ if .HasChildren }}
+      <div class="has-sub">
+        <a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="page"{{ end }} aria-haspopup="true">{{ .Name }}<span class="caret" aria-hidden="true"></span></a>
+        <ul class="sub">
+          {{ range .Children }}
+          <li><a href="{{ .URL }}"{{ if .Params.external }} rel="noopener"{{ end }}>{{ .Name }}{{ if .Params.external }}<span class="ext" aria-hidden="true"> ↗</span>{{ end }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ else }}
+      <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
       {{ end }}
     </nav>
   </header>
