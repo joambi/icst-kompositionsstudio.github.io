@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="field" aria-hidden="true"></div>
+  <div class="intro">
+    <p class="label">Zürcher Hochschule der Künste</p>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <div class="actions">
+      {{ with .Site.GetPage "/studio" }}<a class="button" href="{{ .RelPermalink }}">Studio entdecken <span aria-hidden="true">↗</span></a>{{ end }}
+      {{ with .Site.GetPage "/technik" }}<a href="{{ .RelPermalink }}">Zur Technik <span aria-hidden="true">→</span></a>{{ end }}
+    </div>
+  </div>
+</section>
+<section class="directory" aria-label="Studio und Technik">
+  {{ range sort .Site.RegularPages "Weight" }}
+  <a href="{{ .RelPermalink }}" class="card">
+    <h2>{{ .Title }}</h2>
+    <p>{{ .Description }}</p>
+    <span aria-hidden="true">↗</span>
+  </a>
+  {{ end }}
+</section>
+{{ end }}

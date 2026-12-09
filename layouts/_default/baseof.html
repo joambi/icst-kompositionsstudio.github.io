@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ .Description }}">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  <style>{{ (resources.Get "studio.css" | minify).Content | safeCSS }}</style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="top shell">
+    <a class="brand" href="{{ .Site.Home.RelPermalink }}">ICST<span> / </span>ZHdK</a>
+    <nav aria-label="Hauptnavigation">
+      {{ range sort .Site.RegularPages "Weight" }}
+      <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      {{ end }}
+    </nav>
+  </header>
+  <main id="inhalt" class="shell">{{ block "main" . }}{{ end }}</main>
+  <footer class="shell foot">
+    <span>Institute for Computer Music and Sound Technology · ZHdK</span>
+    <a href="https://ambisonics.ch/">ambisonics.ch ↗</a>
+  </footer>
+</body>
+</html>

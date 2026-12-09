@@ -1,0 +1,9 @@
+baseURL = 'https://joambi.github.io/icst-kompositionsstudio.github.io/'
+languageCode = 'de-CH'
+defaultContentLanguage = 'de'
+title = 'ICST-Kompositionsstudio'
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[[module.mounts]]
+source = 'Scripts'
+target = 'static/Scripts'
