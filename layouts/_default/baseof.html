@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="{{ .Site.Language.LanguageCode }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ .Description }}">
-  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
+  {{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
+  {{ end }}<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}</title>
   <style>{{ (resources.Get "studio.css" | minify).Content | safeCSS }}</style>
 </head>
 <body>
-  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <a class="skip" href="#inhalt">{{ i18n "skip" }}</a>
   <header class="top shell">
     <a class="brand" href="{{ .Site.Home.RelPermalink }}">ICST<span> / </span>ZHdK</a>
-    <nav aria-label="Hauptnavigation">
+    <nav aria-label="{{ i18n "nav" }}">
       {{ $page := . }}
       {{ range .Site.Menus.main }}
       {{ if .HasChildren }}
@@ -26,6 +27,9 @@
       {{ else }}
       <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{ end }}
+      {{ end }}
+      {{ range .Translations }}
+      <a class="lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.LanguageCode }}" lang="{{ .Language.LanguageCode }}" title="{{ i18n "language" }}: {{ .Language.LanguageName }}">{{ upper .Language.Lang }}</a>
       {{ end }}
     </nav>
   </header>

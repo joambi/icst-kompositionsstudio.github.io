@@ -1,0 +1,18 @@
+[skip]
+other = "Zum Inhalt"
+[nav]
+other = "Hauptnavigation"
+[home]
+other = "Startseite"
+[backHome]
+other = "← Startseite"
+[university]
+other = "Zürcher Hochschule der Künste"
+[discoverStudio]
+other = "Studio entdecken"
+[toTech]
+other = "Zur Technik"
+[directory]
+other = "Studio und Technik"
+[language]
+other = "Sprache"

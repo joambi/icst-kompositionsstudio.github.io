@@ -1,5 +1,4 @@
 baseURL = 'https://joambi.github.io/icst-kompositionsstudio.github.io/'
-languageCode = 'de-CH'
 defaultContentLanguage = 'de'
 title = 'ICST-Kompositionsstudio'
 disableKinds = ['taxonomy', 'term', 'RSS']
@@ -8,53 +7,115 @@ disableKinds = ['taxonomy', 'term', 'RSS']
 source = 'Scripts'
 target = 'static/Scripts'
 
-# Hauptmenü – Menü "Studio" wie auf ambisonics.ch (de/en folgen den Zielseiten dort)
-[[menus.main]]
+[languages]
+  [languages.de]
+    languageCode = 'de-CH'
+    languageName = 'Deutsch'
+    weight = 1
+  [languages.en]
+    languageCode = 'en'
+    languageName = 'English'
+    weight = 2
+    title = 'ICST Composition Studio'
+
+# Hauptmenü "Studio" wie auf ambisonics.ch / main menu "Studio" as on ambisonics.ch
+
+[[languages.de.menus.main]]
   name = 'Studio'
   pageRef = '/studio'
   weight = 10
 
-[[menus.main]]
+[[languages.de.menus.main]]
   name = 'Resident-Leitfaden'
   parent = 'Studio'
   url = 'https://ambisonics.ch/de/for-residents/'
   weight = 11
-  [menus.main.params]
+  [languages.de.menus.main.params]
     external = true
 
-[[menus.main]]
+[[languages.de.menus.main]]
   name = 'Residenzen'
   parent = 'Studio'
   url = 'https://ambisonics.ch/de/residenzen/'
   weight = 12
-  [menus.main.params]
+  [languages.de.menus.main.params]
     external = true
 
-[[menus.main]]
+[[languages.de.menus.main]]
   name = 'Studio-Hub'
   parent = 'Studio'
   url = 'https://ambisonics.ch/de/blog/icst-composer-studio-blog/'
   weight = 13
-  [menus.main.params]
+  [languages.de.menus.main.params]
     external = true
 
-[[menus.main]]
+[[languages.de.menus.main]]
   name = 'Support'
   parent = 'Studio'
   url = 'https://ambisonics.ch/de/blog/icst-kompositionsstudio-support/'
   weight = 14
-  [menus.main.params]
+  [languages.de.menus.main.params]
     external = true
 
-[[menus.main]]
+[[languages.de.menus.main]]
   name = 'Studio-Journal'
   parent = 'Studio'
   url = 'https://ambisonics.ch/de/blog/'
   weight = 15
-  [menus.main.params]
+  [languages.de.menus.main.params]
     external = true
 
-[[menus.main]]
+[[languages.de.menus.main]]
   name = 'Technik'
+  pageRef = '/technik'
+  weight = 20
+
+[[languages.en.menus.main]]
+  name = 'Studio'
+  pageRef = '/studio'
+  weight = 10
+
+[[languages.en.menus.main]]
+  name = 'Resident Guide'
+  parent = 'Studio'
+  url = 'https://ambisonics.ch/for-residents/'
+  weight = 11
+  [languages.en.menus.main.params]
+    external = true
+
+[[languages.en.menus.main]]
+  name = 'Residencies'
+  parent = 'Studio'
+  url = 'https://ambisonics.ch/residenzen/'
+  weight = 12
+  [languages.en.menus.main.params]
+    external = true
+
+[[languages.en.menus.main]]
+  name = 'Studio Hub'
+  parent = 'Studio'
+  url = 'https://ambisonics.ch/blog/icst-composer-studio-blog/'
+  weight = 13
+  [languages.en.menus.main.params]
+    external = true
+
+[[languages.en.menus.main]]
+  name = 'Support'
+  parent = 'Studio'
+  url = 'https://ambisonics.ch/blog/icst-kompositionsstudio-support/'
+  weight = 14
+  [languages.en.menus.main.params]
+    external = true
+
+[[languages.en.menus.main]]
+  name = 'Studio Journal'
+  parent = 'Studio'
+  url = 'https://ambisonics.ch/blog/'
+  weight = 15
+  [languages.en.menus.main.params]
+    external = true
+
+[[languages.en.menus.main]]
+  name = 'Technology'
   pageRef = '/technik'
   weight = 20

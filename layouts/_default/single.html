@@ -1,6 +1,6 @@
 {{ define "main" }}
 <article class="article">
-  <a href="{{ .Site.Home.RelPermalink }}">← Startseite</a>
+  <a href="{{ .Site.Home.RelPermalink }}">{{ i18n "backHome" }}</a>
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ .Description }}</p>
   {{ .Content }}

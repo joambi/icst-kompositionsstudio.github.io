@@ -1,0 +1,18 @@
+[skip]
+other = "Skip to content"
+[nav]
+other = "Main navigation"
+[home]
+other = "Home"
+[backHome]
+other = "← Home"
+[university]
+other = "Zurich University of the Arts"
+[discoverStudio]
+other = "Discover the studio"
+[toTech]
+other = "To the technology"
+[directory]
+other = "Studio and technology"
+[language]
+other = "Language"
