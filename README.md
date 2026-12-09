@@ -1,1 +1,1 @@
-# icst_ambisonics
+# site for the ICST Kompositionsstudio
